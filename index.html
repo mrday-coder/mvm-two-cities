@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TF2 MvM Two Cities – Rottenburg Taktický Tahák</title>
+  <title>TF2 MvM Two Cities – Rottenburg Tahák</title>
   <style>
     :root {
       --bg: #171412;
       --panel: #221d1a;
       --panel-2: #2b2420;
-      --border: #3f352f;
+      --border: #423730;
       --text: #f3ede6;
-      --muted: #b8aba0;
-      --accent: #cf6a32;      /* Mann Co. orange */
-      --accent-2: #e6a94b;    /* Austrálium gold */
+      --muted: #bfb1a5;
+      --accent: #cf6a32;
+      --accent-2: #e6a94b;
       --danger: #d94a38;
       --ok: #5ea358;
       --blue: #5885a2;
-      --demo: #d9822b;
-      --engy: #e6a94b;
-      --tank: #9b59b6;
+      --demo: #e2872b;
+      --engy: #f0b94b;
+      --tank: #a569bd;
     }
 
     * { box-sizing: border-box; }
@@ -32,16 +32,16 @@
     }
 
     header {
-      background: linear-gradient(180deg, #2a211c 0%, #1d1815 100%);
+      background: linear-gradient(180deg, #2b221c 0%, #1c1714 100%);
       border-bottom: 2px solid var(--accent);
       padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -50,12 +50,7 @@
       justify-content: space-between;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       background: var(--accent);
       color: #fff;
@@ -63,21 +58,11 @@
       font-size: 12px;
       padding: 4px 8px;
       border-radius: 4px;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
     }
+    .brand h1 { font-size: 17px; margin: 0; }
 
-    .brand h1 {
-      font-size: 17px;
-      margin: 0;
-      font-weight: 700;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 7px; }
 
     button, select {
       background: var(--panel-2);
@@ -88,34 +73,20 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
     }
-
     button:hover { border-color: var(--accent-2); }
-    button.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    button.role-active {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-      color: #1b1510;
-    }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.role-active { background: var(--accent-2); border-color: var(--accent-2); color: #1a1410; }
 
     main {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 14px 16px 32px;
+      padding: 14px 16px 36px;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.35fr 1fr;
       gap: 16px;
     }
-
-    @media (max-width: 960px) {
-      main { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel);
@@ -126,96 +97,78 @@
 
     .card-title {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin: 0 0 10px 0;
-      font-size: 14px;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--accent-2);
     }
 
-    .wave-bar {
+    .toolbar-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
 
-    .wave-btn {
-      min-width: 42px;
-      text-align: center;
-      padding: 6px 10px;
-    }
+    .wave-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wave-btn { min-width: 44px; text-align: center; padding: 6px 10px; }
 
     .map-wrap {
       position: relative;
-      background: #14110f;
+      background: #13100e;
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
     }
+    svg.map { width: 100%; height: auto; display: block; }
 
-    svg.map {
-      width: 100%;
-      height: auto;
-      display: block;
+    .map-status {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-top: 10px;
       font-size: 12px;
       color: var(--muted);
     }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
-    .legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .spot-list {
+    .quick-grid {
       margin-top: 12px;
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 8px;
     }
-
-    .spot-item {
+    .spot-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent-2);
-      border-radius: 6px;
-      padding: 8px 10px;
+      border-radius: 7px;
+      padding: 9px 11px;
       font-size: 13px;
       cursor: pointer;
     }
+    .spot-card.selected { border-color: var(--accent); background: #35271f; }
+    .spot-meta { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
 
-    .spot-item.selected {
-      border-color: var(--accent);
-      background: #332720;
-    }
-
-    .spot-item strong { color: #fff; }
-    .spot-meta { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-
-    .threats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .threats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .badge {
       font-size: 12px;
       font-weight: 700;
@@ -224,27 +177,21 @@
       background: #332924;
       border: 1px solid var(--border);
     }
-
-    .badge.danger { background: rgba(217, 74, 56, 0.2); border-color: var(--danger); color: #ff9c8f; }
-    .badge.tank { background: rgba(155, 89, 182, 0.2); border-color: var(--tank); color: #e2b8f5; }
-    .badge.uber { background: rgba(88, 133, 162, 0.25); border-color: var(--blue); color: #a7d4f2; }
-    .badge.ok { background: rgba(94, 163, 88, 0.2); border-color: var(--ok); color: #b7eab2; }
+    .badge.danger { background: rgba(217, 74, 56, 0.2); border-color: var(--danger); color: #ffaaa0; }
+    .badge.tank { background: rgba(165, 105, 189, 0.22); border-color: var(--tank); color: #e8c9f7; }
+    .badge.uber { background: rgba(88, 133, 162, 0.25); border-color: var(--blue); color: #b5dcf5; }
+    .badge.ok { background: rgba(94, 163, 88, 0.2); border-color: var(--ok); color: #c0f0bc; }
 
     .tip-box {
       background: #2b221b;
-      border: 1px solid #594131;
-      border-radius: 6px;
+      border: 1px solid #5d4332;
+      border-radius: 7px;
       padding: 10px 12px;
       font-size: 13px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .checklist {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
+    .checklist { display: grid; gap: 6px; }
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -256,21 +203,11 @@
       font-size: 13px;
       cursor: pointer;
     }
+    .check-item input { margin-top: 2px; accent-color: var(--accent); transform: scale(1.1); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    .check-item input {
-      margin-top: 2px;
-      accent-color: var(--accent);
-      transform: scale(1.1);
-    }
-
-    .check-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    textarea {
+    textarea, input[type="url"] {
       width: 100%;
-      min-height: 76px;
       background: #14110f;
       color: var(--text);
       border: 1px solid var(--border);
@@ -278,28 +215,38 @@
       padding: 8px 10px;
       font-family: inherit;
       font-size: 13px;
-      resize: vertical;
+    }
+    textarea { min-height: 74px; resize: vertical; }
+
+    .right-col { display: grid; gap: 14px; align-content: start; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      width: min(1180px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
-    .kbd-hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    kbd {
-      background: #14110f;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 11px;
-    }
-
-    .right-col {
-      display: grid;
-      gap: 16px;
-      align-content: start;
-    }
+    .kbd-hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    kbd { background: #14110f; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
   </style>
 </head>
 <body>
@@ -321,70 +268,119 @@
 </header>
 
 <main>
-  <!-- LEVÝ SLOUPEC: MAPA A POZICE -->
   <section class="card">
     <div class="card-title">
-      <span>Taktická mapa Rottenburgu (schéma)</span>
-      <label style="font-size:12px; color:var(--muted); text-transform:none; cursor:pointer;">
-        <input type="checkbox" id="toggle-routes" checked onchange="renderMap()" /> Zobrazit trasy robotů
+      <span>Orientace &amp; pozice (Rottenburg)</span>
+      <div class="controls">
+        <button id="bg-sketch" class="active" onclick="setBgMode('sketch')">Podrobný náčrt</button>
+        <button id="bg-photo" onclick="setBgMode('photo')">Reálný podklad</button>
+        <button onclick="openModal()">Zvětšit</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="wave-bar" id="wave-bar"></div>
+      <label style="font-size:12px; color:var(--muted); cursor:pointer;">
+        <input type="checkbox" id="toggle-routes" checked onchange="renderMap()" /> Trasy robotů
       </label>
     </div>
 
-    <div class="wave-bar" id="wave-bar"></div>
+    <div id="photo-url-row" style="display:none; margin-bottom:10px; gap:8px;">
+      <input type="url" id="bg-url-input" placeholder="Volitelné URL minimapy/overheadu (při chybě se automaticky vrátí náčrt)..." onchange="updateBgUrl(this.value)" />
+    </div>
 
-    <div class="map-wrap">
-      <svg class="map" viewBox="0 0 800 480" id="rottenburg-map" xmlns="http://www.w3.org/2000/svg">
-        <!-- Pozadí -->
-        <rect x="0" y="0" width="800" height="480" fill="#181412" />
+    <div class="map-wrap" id="map-container">
+      <svg class="map" id="rottenburg-map" viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#26201c" stroke-width="1" />
+          </pattern>
+          <marker id="arrow-main" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#cf6a32" />
+          </marker>
+          <marker id="arrow-tank" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a569bd" />
+          </marker>
+        </defs>
 
-        <!-- Zóny terénu -->
-        <!-- Horní spawn / kopec -->
-        <rect x="20" y="20" width="210" height="170" rx="12" fill="#25201c" stroke="#3e352e" stroke-width="2" />
-        <text x="35" y="46" fill="#9c8d81" font-size="13" font-weight="700">SPAWN / HORNÍ KOPEC</text>
+        <!-- Volitelný externí podklad -->
+        <image id="bg-image" x="0" y="0" width="960" height="560" preserveAspectRatio="xMidYMid slice" opacity="0.45" style="display:none;" />
 
-        <!-- Útes / Front tunel -->
-        <rect x="260" y="30" width="210" height="145" rx="10" fill="#241f1c" stroke="#3e352e" stroke-width="2" />
-        <text x="275" y="54" fill="#9c8d81" font-size="13" font-weight="700">ÚTES / FRONT (TUNEL)</text>
+        <!-- Podrobný topografický náčrt -->
+        <g id="sketch-layer">
+          <rect x="0" y="0" width="960" height="560" fill="#171411" />
+          <rect x="0" y="0" width="960" height="560" fill="url(#grid)" />
 
-        <!-- Střed / Most a Mlýn -->
-        <rect x="250" y="205" width="250" height="145" rx="10" fill="#241f1c" stroke="#3e352e" stroke-width="2" />
-        <text x="265" y="229" fill="#9c8d81" font-size="13" font-weight="700">STŘED / MOST &amp; MLÝN</text>
+          <!-- Řeka / vodní příkop -->
+          <path d="M 0 420 Q 240 370 460 445 T 960 410 L 960 560 L 0 560 Z" fill="#15222b" opacity="0.65" />
+          <text x="26" y="535" fill="#6b96b0" font-size="13" font-weight="700">ŘEKA / SPODNÍ OKRAJ</text>
 
-        <!-- Spodní nádvoří / Stodola -->
-        <rect x="530" y="130" width="245" height="210" rx="10" fill="#241f1c" stroke="#3e352e" stroke-width="2" />
-        <text x="545" y="154" fill="#9c8d81" font-size="13" font-weight="700">NÁDVOŘÍ / STODOLA</text>
+          <!-- Horní svah a Spawn robotů -->
+          <path d="M 28 35 L 255 35 L 295 160 L 28 190 Z" fill="#2c231d" stroke="#5b493c" stroke-width="2" />
+          <text x="48" y="68" fill="#f2b880" font-size="16" font-weight="800">SPAWN ROBOTŮ</text>
+          <text x="48" y="90" fill="#bfa998" font-size="12">Horní brána • nástup vln</text>
 
-        <!-- Cíl / Poklop -->
-        <rect x="580" y="370" width="190" height="85" rx="10" fill="#2d1f1b" stroke="#cf6a32" stroke-width="2" />
-        <text x="605" y="405" fill="#ffb085" font-size="14" font-weight="800">POKLOP (HATCH)</text>
-        <circle cx="675" cy="430" r="14" fill="#181412" stroke="#cf6a32" stroke-width="3" />
+          <!-- Tunel / Útes (Front) -->
+          <path d="M 275 55 L 540 55 L 540 190 L 315 190 Z" fill="#26211d" stroke="#4d4138" stroke-width="2" />
+          <rect x="295" y="72" width="105" height="32" rx="6" fill="#171411" stroke="#cf6a32" stroke-width="1.5" />
+          <text x="307" y="93" fill="#ffbe96" font-size="12" font-weight="700">TUNEL / ÚTES</text>
+          <text x="415" y="93" fill="#c7b8ac" font-size="12">Frontní hrana</text>
+
+          <!-- Střední most a Mlýn -->
+          <polygon points="340,220 580,210 610,335 350,350" fill="#29221d" stroke="#5c4c3f" stroke-width="2" />
+          <rect x="410" y="242" width="120" height="44" rx="8" fill="#36281f" stroke="#e6a94b" stroke-width="1.5" />
+          <text x="425" y="269" fill="#f7d08a" font-size="13" font-weight="800">MOST &amp; MLÝN</text>
+
+          <!-- Stodola / Nádvoří -->
+          <path d="M 605 140 L 895 140 L 895 365 L 635 365 Z" fill="#26201c" stroke="#4f433a" stroke-width="2" />
+          <text x="655" y="172" fill="#d8c8ba" font-size="15" font-weight="800">STODOLA / NÁDVOŘÍ</text>
+          <text x="655" y="193" fill="#a8988b" font-size="12">Krytý přesun • druhá linie</text>
+
+          <!-- Poklop (Hatch) -->
+          <rect x="705" y="405" width="215" height="115" rx="12" fill="#331e19" stroke="#cf6a32" stroke-width="2.5" />
+          <text x="732" y="440" fill="#ffc4a3" font-size="15" font-weight="800">POKLOP (HATCH)</text>
+          <circle cx="845" cy="480" r="24" fill="#171411" stroke="#cf6a32" stroke-width="3.5" />
+          <text x="822" y="485" fill="#fff" font-size="11" font-weight="800">CÍL</text>
+
+          <!-- Kompas -->
+          <g transform="translate(905, 62)">
+            <circle cx="0" cy="0" r="26" fill="#1d1815" stroke="#5b4d42" stroke-width="1.5" />
+            <text x="0" y="-8" text-anchor="middle" fill="#e6a94b" font-size="12" font-weight="800">S</text>
+            <text x="0" y="16" text-anchor="middle" fill="#9c8d81" font-size="10">J</text>
+          </g>
+        </g>
 
         <!-- Trasy robotů -->
         <g id="robot-routes">
-          <!-- Hlavní cesta pěchota / bomb carrier -->
-          <path d="M 125 145 L 255 110 L 365 110 L 375 215 L 480 265 L 610 265 L 675 370"
-                fill="none" stroke="#cf6a32" stroke-width="4" stroke-dasharray="10,7" opacity="0.85" />
-          <!-- Tank trasa (vrchem kolem stodoly) -->
-          <path d="M 125 170 L 220 270 L 320 320 L 535 320 L 620 390"
-                fill="none" stroke="#9b59b6" stroke-width="4" stroke-dasharray="6,6" opacity="0.85" />
+          <path d="M 165 130 L 315 110 L 470 120 L 475 245 L 645 275 L 785 410"
+                fill="none" stroke="#cf6a32" stroke-width="4.5" stroke-dasharray="11,7" marker-end="url(#arrow-main)" opacity="0.9" />
+          <path d="M 180 165 L 300 285 L 470 335 L 665 340 L 765 435"
+                fill="none" stroke="#a569bd" stroke-width="4.5" stroke-dasharray="7,6" marker-end="url(#arrow-tank)" opacity="0.9" />
         </g>
 
-        <!-- Značky pozic (dynamické) -->
+        <!-- Značky pozic s popisky -->
         <g id="map-markers"></g>
       </svg>
+    </div>
+
+    <div class="map-status">
+      <span id="bg-fallback-msg">Aktivní podklad: Podrobný náčrt</span>
+      <span>Kliknutím na bod nebo kartu zvýrazníš pozici</span>
     </div>
 
     <div class="legend">
       <span><i class="dot" style="background:var(--engy)"></i> Engineer (Sentry / Dispenser / Tele)</span>
       <span><i class="dot" style="background:var(--demo)"></i> Demoman (Sticky trap)</span>
-      <span><i class="dot" style="background:var(--accent)"></i> Hlavní trasa robotů</span>
+      <span><i class="dot" style="background:var(--accent)"></i> Hlavní cesta robotů</span>
       <span><i class="dot" style="background:var(--tank)"></i> Trasa tanku</span>
     </div>
 
-    <div class="spot-list" id="spot-list"></div>
+    <div class="card-title" style="margin-top:14px; margin-bottom:6px;">
+      <span>Rychlé pozice (bez luštění mapy)</span>
+    </div>
+    <div class="quick-grid" id="spot-cards"></div>
   </section>
 
-  <!-- PRAVÝ SLOUPEC: VLNA, HROZBY, UPGRADY, POZNÁMKY -->
   <section class="right-col">
     <div class="card">
       <div class="card-title">
@@ -393,12 +389,12 @@
       </div>
       <div class="threats" id="wave-threats"></div>
       <div class="tip-box" id="wave-tip"></div>
-      <div id="wave-details" style="font-size:13px; color:#e7ddd4;"></div>
+      <div id="wave-details" style="font-size:13px; color:#e6dbd1;"></div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span id="upgrade-heading">Upgrady / Checklist</span>
+        <span>Upgrady / Checklist</span>
         <button onclick="resetWaveChecks()" style="padding:3px 8px; font-size:11px;">Reset vlny</button>
       </div>
       <div class="checklist" id="upgrade-checklist"></div>
@@ -406,16 +402,26 @@
 
     <div class="card">
       <div class="card-title">
-        <span>Vlastní poznámka k této vlně</span>
+        <span>Poznámka k vlně</span>
         <span id="save-status" style="font-size:11px; color:var(--ok); text-transform:none;"></span>
       </div>
-      <textarea id="wave-note" placeholder="Napiš si vlastní poznámku (uloží se jen lokálně v prohlížeči)..."></textarea>
+      <textarea id="wave-note" placeholder="Krátká poznámka (uloží se jen v tomto prohlížeči)..."></textarea>
       <div class="kbd-hint">
-        Zkratky: <kbd>←</kbd> <kbd>→</kbd> předchozí/další vlna · <kbd>1</kbd> Engy · <kbd>2</kbd> Demo · <kbd>3</kbd> Obě role
+        Zkratky: <kbd>←</kbd> <kbd>→</kbd> vlny · <kbd>1</kbd> Engy · <kbd>2</kbd> Demo · <kbd>3</kbd> Obě role
       </div>
     </div>
   </section>
 </main>
+
+<div class="modal" id="map-modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <strong id="modal-title">Rottenburg – zvětšená mapa</strong>
+      <button onclick="closeModal()">Zavřít</button>
+    </div>
+    <div id="modal-map-slot"></div>
+  </div>
+</div>
 
 <script>
 const DATA = {
@@ -423,239 +429,144 @@ const DATA = {
     name: "Hamlet Hostility",
     waves: [
       {
-        num: 1,
-        title: "Úvodní vlna (rychlý start)",
-        threats: [
-          { text: "Scout + Soldier support", type: "ok" },
-          { text: "Quick-Fix / Uber Medici", type: "uber" },
-          { text: "Hlídání flanků", type: "danger" }
-        ],
-        tip: "Drž horní zónu u tunelu/útesu. Demo pokládá pasti před úvodní zatáčku na mediky, Engy drží Dispenser krytý za rohem, aby nešel první.",
-        details: "Pozor na rychlé proběhnutí Scoutů spodem k poklopu. Sentry stavět s dobrým výhledem na východ z tunelu, ne na hraně.",
+        num: 1, title: "Rychlý start u tunelu",
+        threats: [{ text: "Scout + Soldier", type: "ok" }, { text: "Uber Medici", type: "uber" }, { text: "Flanky", type: "danger" }],
+        tip: "Drž horní linii u tunelu. Demo pokládá pasti na první mediky ještě před zatáčkou, Engy schová Dispenser za roh.",
+        details: "Hlídáš hlavně proběhnutí Scoutů spodem a včasný pop mediků.",
         spots: [
-          { role: "engy", label: "S1 – Sentry (Útes/Front)", x: 350, y: 120, note: "Krytí východu z tunelu; měj Wrangler na dálku." },
-          { role: "engy", label: "D1 – Dispenser (Za rohem)", x: 420, y: 155, note: "V bezpečí pro Heavyho a Soldiera mimo splash." },
-          { role: "demo", label: "T1 – Sticky past (Spawn zatáčka)", x: 245, y: 112, note: "Na úvodní drop a první skupinu s medikem." }
+          { role: "engy", short: "S1 Tunel", label: "Sentry – výhled z tunelu", x: 430, y: 122, note: "Kryje východ z tunelu; Wrangler na dálku." },
+          { role: "engy", short: "D1 Kryt", label: "Dispenser – za rohem útesu", x: 515, y: 162, note: "Mimo přímý splash z čela vlny." },
+          { role: "demo", short: "T1 Medik", label: "Sticky past – zatáčka u spawnu", x: 285, y: 112, note: "Na mediky hned po nástupu." }
         ],
-        upgrades: {
-          engy: ["Dispenser Range +1/+2", "Wrench Attack Speed +1", "Building Health +1"],
-          demo: ["Reload Speed +1", "Damage +1/+2", "Crit on Kill (volitelné později)"]
-        }
+        upgrades: { engy: ["Dispenser Range +1/+2", "Wrench Speed +1", "Building Health +1"], demo: ["Reload Speed +1", "Damage +1/+2"] }
       },
       {
-        num: 2,
-        title: "První tlak Giantů",
-        threats: [
-          { text: "Giant roboti", type: "danger" },
-          { text: "Sentry Buster aktivní", type: "danger" },
-          { text: "Uber Medici", type: "uber" }
-        ],
-        tip: "Jakmile uslyšíš Sentry Bustera, okamžitě zvedej Sentry a odstěhuj ji dál od Dispenseru a týmu!",
-        details: "Demo prioritně sundává mediky ještě předtím, než popnou Uber. Pokud se fronta zlomí, Engy stahuje přes Rescue Ranger k mostu/mlýnu.",
+        num: 2, title: "První Gianti & Busters",
+        threats: [{ text: "Giant roboti", type: "danger" }, { text: "Sentry Buster", type: "danger" }, { text: "Uber Medici", type: "uber" }],
+        tip: "Při Busterovi zvedej Sentry včas a neber ho do Dispenseru ani k týmu.",
+        details: "Demo řeší mediky dřív, než popnou; při prolomení se stahuje k mostu.",
         spots: [
-          { role: "engy", label: "S1 – Sentry (Front)", x: 355, y: 115, note: "Připrav se na rychlý Rescue Ranger pickup při Busterovi." },
-          { role: "engy", label: "T – Teleporter (Stodola záloha)", x: 645, y: 180, note: "Bezpečný exit mimo trasu tanku a spamu." },
-          { role: "demo", label: "T2 – Sticky past (Vstup na most)", x: 375, y: 205, note: "Záložní past, kdyby Giant prošel tunel." }
+          { role: "engy", short: "S1 Front", label: "Sentry – front u tunelu", x: 440, y: 118, note: "Připravený Rescue Ranger pickup." },
+          { role: "engy", short: "T Stodola", label: "Teleporter exit – stodola", x: 745, y: 205, note: "Bezpečný návrat mimo hlavní palbu." },
+          { role: "demo", short: "T2 Most", label: "Past – vstup na most", x: 475, y: 245, note: "Záložní brzda pro Gianty." }
         ],
-        upgrades: {
-          engy: ["Wrench Attack Speed +2", "Metal Capacity", "Blast Resistance"],
-          demo: ["Damage +2", "Reload Speed +2", "Firing Speed +1"]
-        }
+        upgrades: { engy: ["Wrench Speed +2", "Blast Resistance"], demo: ["Damage +2", "Reload Speed +2"] }
       },
       {
-        num: 3,
-        title: "Tank + podpora",
-        threats: [
-          { text: "TANK", type: "tank" },
-          { text: "Giant podpora", type: "danger" },
-          { text: "Rychlý přesun na spodek", type: "uber" }
-        ],
-        tip: "Nenech celou pětici honit jen tank. Pyro/Soldier/Demo rozlišují prioritu – bomba nesmí dojít k poklopu bez dozoru.",
-        details: "Sentry nech spíš krýt cestu pěchoty u mostu a stodoly, než bys ji celou obětoval na tank.",
+        num: 3, title: "Tank + podpora",
+        threats: [{ text: "TANK", type: "tank" }, { text: "Giant podpora", type: "danger" }, { text: "Rotace", type: "uber" }],
+        tip: "Nenech celý tým honit jen tank – bomba nesmí projít středem bez dozoru.",
+        details: "Sentry nech spíš na mostě/nádvoří než uprostřed tanku.",
         spots: [
-          { role: "engy", label: "S2 – Sentry (Most / Stodola)", x: 525, y: 255, note: "Hlídá hlavní průchod i návrat z nádvoří." },
-          { role: "demo", label: "T1 – Past na podporu", x: 315, y: 245, note: "Sundat pěchotu a mediky u mostu." },
-          { role: "demo", label: "T2 – Kritická past na Giant", x: 575, y: 285, note: "Pokud se tank dostane před stodolu." }
+          { role: "engy", short: "S2 Most", label: "Sentry – most / nádvoří", x: 615, y: 280, note: "Kontroluje střed i ústup." },
+          { role: "demo", short: "T1 Střed", label: "Past – pěchota na mostě", x: 435, y: 295, note: "Čistí mediky a doprovod." },
+          { role: "demo", short: "T2 Tank", label: "Past – trasa tanku", x: 585, y: 338, note: "Volitelně s Crit Canteen." }
         ],
-        upgrades: {
-          engy: ["Blast Resistance / Crit Res", "Building Health max", "Two-way Teleporter (pokud zbývají $)"],
-          demo: ["Damage +3/+4", "Reload Speed max", "Crit Canteen (pro tank / gianty)"]
-        }
+        upgrades: { engy: ["Blast / Crit Res", "Building Health max"], demo: ["Damage +3", "Crit Canteen"] }
       },
       {
-        num: 4,
-        title: "Kritický mid-game",
-        threats: [
-          { text: "Crit roboti", type: "danger" },
-          { text: "Uber Medici", type: "uber" },
-          { text: "Sentry Buster", type: "danger" }
-        ],
-        tip: "Vezmi Crit Resistance! Bez něj tě jedna zbloudilá raketa nebo granát vymaže i s Dispenserem.",
-        details: "Drž kompaktní pozici kolem středu a včas hlásit polohu bomby.",
+        num: 4, title: "Crit mid-game",
+        threats: [{ text: "Crit roboti", type: "danger" }, { text: "Uber Medici", type: "uber" }, { text: "Buster", type: "danger" }],
+        tip: "Crit Resistance je klíčová – bez ní tě smete první zatoulaná raketa.",
+        details: "Hraj kompaktně kolem krytí u mlýna.",
         spots: [
-          { role: "engy", label: "S1 – Sentry (Krytý úhel u mostu)", x: 425, y: 245, note: "Krytí proti přímým critům z dálky." },
-          { role: "engy", label: "D1 – Dispenser (Za pilířem)", x: 485, y: 280, note: "Stabilní zásobování pro celý tým." },
-          { role: "demo", label: "T1 – Past (Útes / Sestup)", x: 325, y: 140, note: "Okamžitý pop na první vlnu mediků." }
+          { role: "engy", short: "S1 Mlýn", label: "Sentry – krytý úhel u mlýna", x: 515, y: 262, note: "Menší expozice vůči critům." },
+          { role: "demo", short: "T1 Sestup", label: "Past – sestup z útesu", x: 420, y: 168, note: "Rychlý pop prvních mediků." }
         ],
-        upgrades: {
-          engy: ["Crit Resistance +2/+3", "Bullet/Blast Res podle potřeby", "Wrench Speed max"],
-          demo: ["Crit Resistance +2", "Blast Resistance", "Health on Kill"]
-        }
+        upgrades: { engy: ["Crit Resistance +2/+3", "Wrench Speed max"], demo: ["Crit Resistance +2", "Health on Kill"] }
       },
       {
-        num: 5,
-        title: "Těžký tlak na nádvoří",
-        threats: [
-          { text: "Giant Heavy / Soldier", type: "danger" },
-          { text: "TANK", type: "tank" },
-          { text: "Sentry Buster", type: "danger" }
-        ],
-        tip: "Střídej Rescue Ranger a Wrangler. Na poklopu vždy nech aspoň jednu ústupovou linii pro tým.",
-        details: "Když je tank v druhé polovině mapy, přesuň těžiště ke stodole a poklopu.",
+        num: 5, title: "Tlak na nádvoří",
+        threats: [{ text: "Giant Heavy", type: "danger" }, { text: "TANK", type: "tank" }, { text: "Buster", type: "danger" }],
+        tip: "Střídej Rescue Ranger a Wrangler; při přesunu tanku drž stodolu.",
+        details: "Udržuj čistou ústupovou cestu na poklop.",
         spots: [
-          { role: "engy", label: "S2 – Sentry (Nádvoří / Stodola)", x: 600, y: 255, note: "Dobrá palebná výseč až k poklopu." },
-          { role: "demo", label: "T1 – Past (Vstup do stodoly)", x: 525, y: 315, note: "Zastavení bomby i doprovodu tanku." }
+          { role: "engy", short: "S2 Stodola", label: "Sentry – nádvoří / stodola", x: 715, y: 278, note: "Dobrý výhled až k poklopu." },
+          { role: "demo", short: "T1 Vstup", label: "Past – vstup do stodoly", x: 645, y: 342, note: "Zastaví bombu i doprovod." }
         ],
-        upgrades: {
-          engy: ["Max Resistance (Crit/Blast/Bullet)", "Building Canteen (Repair/Upgrade)"],
-          demo: ["Max Damage + Firing Speed", "Crit Canteen (2–3 ks)"]
-        }
+        upgrades: { engy: ["Max Resistance", "Building Canteen"], demo: ["Max Damage + Firing", "Crit Canteen"] }
       },
       {
-        num: 6,
-        title: "Finální vlna",
-        threats: [
-          { text: "FINÁLE – Giant komba", type: "danger" },
-          { text: "Uber Medici", type: "uber" },
-          { text: "TANKY / Buster spam", type: "tank" }
-        ],
-        tip: "Šetři canteeny na poslední tlačenici u poklopu. Komunikuj reset bomby.",
-        details: "U finále je klíčové neumřít oba (Engy + Demo) naráz. Pokud padne přední linie, okamžitě držet poklop.",
+        num: 6, title: "Finální vlna",
+        threats: [{ text: "FINÁLE", type: "danger" }, { text: "Uber Medici", type: "uber" }, { text: "TANKY", type: "tank" }],
+        tip: "Šetři canteeny na poslední tlačenici u poklopu a hlídej reset bomby.",
+        details: "Hlavní pravidlo: neumřít oba (Engy + Demo) ve stejnou vteřinu.",
         spots: [
-          { role: "engy", label: "S3 – Sentry (Obrana poklopu)", x: 675, y: 345, note: "Poslední tvrdá linie, měj plný metal." },
-          { role: "demo", label: "T3 – Past (Před poklopem)", x: 625, y: 355, note: "Na finální shluk Giantů a mediků." }
+          { role: "engy", short: "S3 Poklop", label: "Sentry – obrana poklopu", x: 785, y: 378, note: "Poslední tvrdá linie." },
+          { role: "demo", short: "T3 Cíl", label: "Past – před poklopem", x: 735, y: 405, note: "Na finální shluk mediků." }
         ],
-        upgrades: {
-          engy: ["Plné rezistence", "Uber / Upgrade Building Canteeny"],
-          demo: ["Plné Damage + Reload + Firing", "Plné Crit Canteeny"]
-        }
+        upgrades: { engy: ["Plné rezistence", "Uber / Upgrade Canteen"], demo: ["Max vše", "Plné Crit Canteeny"] }
       }
     ]
   },
-
   bavarian: {
     name: "Bavarian Botbash",
     waves: [
       {
-        num: 1,
-        title: "Rychlý nástup & medici",
-        threats: [
-          { text: "Uber Medici", type: "uber" },
-          { text: "Rychlé skupiny", type: "danger" }
-        ],
-        tip: "Bavarian Botbash umí potrestat pomalý setup. Engy staví rychle u tunelu, Demo pokládá pasti hned po odpočtu.",
-        details: "Hlídá se hlavně synchronizace: nespamovat past dřív, než vejde medik.",
+        num: 1, title: "Rychlý nástup",
+        threats: [{ text: "Uber Medici", type: "uber" }, { text: "Rychlé vlny", type: "danger" }],
+        tip: "Rychlý setup u tunelu; pasti na mediky pokládej hned po odpočtu.",
+        details: "Nespamovat stickies příliš brzy před vstupem medika.",
         spots: [
-          { role: "engy", label: "S1 – Sentry (Útes/Front)", x: 355, y: 120, note: "Rychlý level 3 a krytí východu." },
-          { role: "demo", label: "T1 – Sticky past (Zatáčka)", x: 255, y: 112, note: "Primární cíl: medik v každé skupině." }
+          { role: "engy", short: "S1 Tunel", label: "Sentry – útes / tunel", x: 435, y: 120, note: "Rychlý level 3." },
+          { role: "demo", short: "T1 Zatáčka", label: "Past – nástup mediků", x: 295, y: 112, note: "Hlavní cíl medik." }
         ],
-        upgrades: {
-          engy: ["Dispenser Range +1/+2", "Wrench Attack Speed +1"],
-          demo: ["Damage +1/+2", "Reload Speed +1"]
-        }
+        upgrades: { engy: ["Dispenser Range +1/+2", "Wrench Speed +1"], demo: ["Damage +1/+2", "Reload Speed +1"] }
       },
       {
-        num: 2,
-        title: "Tlak na střed",
-        threats: [
-          { text: "Giant roboti", type: "danger" },
-          { text: "Sentry Buster", type: "danger" }
-        ],
-        tip: "Po každém Busterovi rychle vrátit Sentry na úhel, ať nepřátelé nevybojují most.",
-        details: "Pokud tým nestíhá sundávat pěchotu, drž Dispenser o kousek vzadu u zdi.",
+        num: 2, title: "Tlak na střed",
+        threats: [{ text: "Gianti", type: "danger" }, { text: "Sentry Buster", type: "danger" }],
+        tip: "Po Busterovi okamžitě zpět na úhel mostu, ať nepřátelé nevybojují střed.",
+        details: "Dispenser drž o krok vzadu.",
         spots: [
-          { role: "engy", label: "S1 – Sentry (Úhel k mostu)", x: 380, y: 195, note: "Kontrola přechodu z kopce na most." },
-          { role: "demo", label: "T1 – Past (Most)", x: 375, y: 235, note: "Vysoký splash do těsného prostoru." }
+          { role: "engy", short: "S1 Most", label: "Sentry – úhel k mostu", x: 470, y: 222, note: "Kontrola přechodu." },
+          { role: "demo", short: "T1 Most", label: "Past – střed mostu", x: 470, y: 268, note: "Splash do úzkého prostoru." }
         ],
-        upgrades: {
-          engy: ["Building Health +1", "Blast / Crit Resistance"],
-          demo: ["Reload Speed +2", "Damage +2"]
-        }
+        upgrades: { engy: ["Building Health +1", "Blast Res"], demo: ["Reload Speed +2", "Damage +2"] }
       },
       {
-        num: 3,
-        title: "Tank + rychlá podpora",
-        threats: [
-          { text: "TANK", type: "tank" },
-          { text: "Uber Medici", type: "uber" }
-        ],
-        tip: "Rozdělte pozice – Demo může na tank spotřebovat Crit Canteen jen pokud není u mostu medik.",
-        details: "Tank jede spodní trasou přes nádvoří, hlídej, aby pěchota neprošla horní stranou.",
+        num: 3, title: "Tank + podpora",
+        threats: [{ text: "TANK", type: "tank" }, { text: "Uber Medici", type: "uber" }],
+        tip: "Rozdělte pozornost – Crit Canteen na tank jen pokud nehrozí medik na mostě.",
+        details: "Tank jde spodní linií kolem nádvoří.",
         spots: [
-          { role: "engy", label: "S2 – Sentry (Nádvoří)", x: 545, y: 265, note: "Zajištění středu i zadní linie." },
-          { role: "demo", label: "T2 – Past (Trasa tanku)", x: 430, y: 318, note: "Zrychlení DPS na tank / doprovod." }
+          { role: "engy", short: "S2 Nádvoří", label: "Sentry – nádvoří", x: 675, y: 295, note: "Krytí středu i zad." },
+          { role: "demo", short: "T2 Tank", label: "Past – spodní trasa", x: 540, y: 342, note: "DPS na tank / doprovod." }
         ],
-        upgrades: {
-          engy: ["Wrench Speed +2", "Metal Capacity"],
-          demo: ["Damage +3", "Crit Canteen"]
-        }
+        upgrades: { engy: ["Wrench Speed +2", "Metal Capacity"], demo: ["Damage +3", "Crit Canteen"] }
       },
       {
-        num: 4,
-        title: "Crit a Deflector tlak",
-        threats: [
-          { text: "Crit spam", type: "danger" },
-          { text: "Giant Heavy / Soldier", type: "danger" },
-          { text: "Sentry Buster", type: "danger" }
-        ],
-        tip: "WRANGLER + Crit Resistance jsou nutnost. Nestát v přímé linii s týmem, ať vás nesundá jedna raketa.",
-        details: "Střílej přes roh a opravuj Rescue Rangerem na dálku.",
+        num: 4, title: "Crit & Deflector tlak",
+        threats: [{ text: "Crit spam", type: "danger" }, { text: "Giant Heavy", type: "danger" }, { text: "Buster", type: "danger" }],
+        tip: "Wrangler + Crit Resistance jsou nutnost; nestůj v přímé linii s týmem.",
+        details: "Opravuj na dálku přes Rescue Ranger.",
         spots: [
-          { role: "engy", label: "S1 – Sentry (Krytý bod u stodoly)", x: 560, y: 215, note: "Bezpečné krytí mimo největší přímou palbu." },
-          { role: "demo", label: "T1 – Past (Sestup na nádvoří)", x: 485, y: 255, note: "Odstřel mediků ještě než rozjedou push." }
+          { role: "engy", short: "S1 Stodola", label: "Sentry – kryt u stodoly", x: 685, y: 235, note: "Bezpečný úhel mimo palbu." },
+          { role: "demo", short: "T1 Sestup", label: "Past – vstup na nádvoří", x: 600, y: 275, note: "Odstranění mediků." }
         ],
-        upgrades: {
-          engy: ["Crit Resistance max", "Blast Resistance +2"],
-          demo: ["Crit Resistance +2", "Firing Speed +2"]
-        }
+        upgrades: { engy: ["Crit Resistance max", "Blast Res +2"], demo: ["Crit Resistance +2", "Firing Speed +2"] }
       },
       {
-        num: 5,
-        title: "Dvojitý tlak (Tank + Giant)",
-        threats: [
-          { text: "TANK", type: "tank" },
-          { text: "Giant komba", type: "danger" },
-          { text: "Uber Medici", type: "uber" }
-        ],
-        tip: "Když je tlak moc velký, radši ztrácet prostor kontrolovaně k poklopu než padnout všichni na mostě.",
-        details: "Teleporter udržuj v bezpečí uvnitř/za stodolou.",
+        num: 5, title: "Dvojitý tlak",
+        threats: [{ text: "TANK", type: "tank" }, { text: "Giant komba", type: "danger" }, { text: "Uber Medici", type: "uber" }],
+        tip: "Radši kontrolovaný ústup ke stodole než wipe celého týmu na mostě.",
+        details: "Teleporter drž v bezpečí.",
         spots: [
-          { role: "engy", label: "S2 – Sentry (Stodola -> Poklop)", x: 630, y: 290, note: "Hladký přechod k obraně poklopu." },
-          { role: "demo", label: "T2 – Past (Úzký vstup k poklopu)", x: 615, y: 345, note: "Záchranná brzda pro bombu." }
+          { role: "engy", short: "S2 Poklop+", label: "Sentry – stodola -> poklop", x: 765, y: 325, note: "Hladký přechod k cíli." },
+          { role: "demo", short: "T2 Vstup", label: "Past – vstup k poklopu", x: 735, y: 382, note: "Záchranná brzda." }
         ],
-        upgrades: {
-          engy: ["Plné rezistence", "Building Upgrade Canteen"],
-          demo: ["Max Damage / Reload", "Crit Canteen"]
-        }
+        upgrades: { engy: ["Plné rezistence", "Upgrade Canteen"], demo: ["Max Damage / Reload", "Crit Canteen"] }
       },
       {
-        num: 6,
-        title: "Finální vlna (Botbash)",
-        threats: [
-          { text: "FINÁLE", type: "danger" },
-          { text: "TANKY / Giant spam", type: "tank" },
-          { text: "Sentry Buster", type: "danger" }
-        ],
-        tip: "Využij všechny naspořené peníze do rezistencí a canteenů. Komunikace na posledních 30 sekund je vším.",
-        details: "Při závěrečném pushi u poklopu dávej prioritu bomb carrierovi.",
+        num: 6, title: "Finále Botbash",
+        threats: [{ text: "FINÁLE", type: "danger" }, { text: "TANKY", type: "tank" }, { text: "Buster", type: "danger" }],
+        tip: "Všechny peníze do rezistencí a canteenů; priorita bomb carrier.",
+        details: "Hlídat Bustery při závěrečném pushi.",
         spots: [
-          { role: "engy", label: "S3 – Sentry (Poklop)", x: 675, y: 345, note: "Závěrečný bod, hlídat Bustery!" },
-          { role: "demo", label: "T3 – Past (Cílová zóna)", x: 630, y: 365, note: "Všechny stickies na bombu / medika." }
+          { role: "engy", short: "S3 Poklop", label: "Sentry – poklop", x: 785, y: 378, note: "Poslední obrana." },
+          { role: "demo", short: "T3 Cíl", label: "Past – cílová zóna", x: 745, y: 412, note: "Finální výbuch." }
         ],
-        upgrades: {
-          engy: ["Max vše + Upgrade/Uber Canteen"],
-          demo: ["Max vše + plné Crit Canteeny"]
-        }
+        upgrades: { engy: ["Max vše + Canteen"], demo: ["Max vše + Crit Canteeny"] }
       }
     ]
   }
@@ -665,6 +576,8 @@ let state = {
   mission: localStorage.getItem("mvm_mission") || "hamlet",
   role: localStorage.getItem("mvm_role") || "engy",
   waveIdx: parseInt(localStorage.getItem("mvm_wave") || "0", 10),
+  bgMode: localStorage.getItem("mvm_bg_mode") || "sketch",
+  bgUrl: localStorage.getItem("mvm_bg_url") || "",
   selectedSpot: null
 };
 
@@ -672,23 +585,12 @@ function saveState() {
   localStorage.setItem("mvm_mission", state.mission);
   localStorage.setItem("mvm_role", state.role);
   localStorage.setItem("mvm_wave", String(state.waveIdx));
+  localStorage.setItem("mvm_bg_mode", state.bgMode);
+  localStorage.setItem("mvm_bg_url", state.bgUrl);
 }
 
-function setMission(m) {
-  state.mission = m;
-  state.waveIdx = 0;
-  state.selectedSpot = null;
-  saveState();
-  render();
-}
-
-function setRole(r) {
-  state.role = r;
-  state.selectedSpot = null;
-  saveState();
-  render();
-}
-
+function setMission(m) { state.mission = m; state.waveIdx = 0; state.selectedSpot = null; saveState(); render(); }
+function setRole(r) { state.role = r; state.selectedSpot = null; saveState(); render(); }
 function setWave(i) {
   const max = DATA[state.mission].waves.length - 1;
   state.waveIdx = Math.max(0, Math.min(max, i));
@@ -696,14 +598,38 @@ function setWave(i) {
   saveState();
   render();
 }
+function setBgMode(mode) { state.bgMode = mode; saveState(); renderBg(); renderMap(); }
+function updateBgUrl(url) { state.bgUrl = url.trim(); saveState(); renderBg(); }
 
-function getCheckKey(item) {
-  return `mvm_chk_${state.mission}_${state.waveIdx}_${item}`;
+function renderBg() {
+  const isPhoto = state.bgMode === "photo";
+  document.getElementById("bg-sketch").classList.toggle("active", !isPhoto);
+  document.getElementById("bg-photo").classList.toggle("active", isPhoto);
+  document.getElementById("photo-url-row").style.display = isPhoto ? "flex" : "none";
+  document.getElementById("bg-url-input").value = state.bgUrl;
+
+  const img = document.getElementById("bg-image");
+  const status = document.getElementById("bg-fallback-msg");
+
+  if (!isPhoto || !state.bgUrl) {
+    img.style.display = "none";
+    status.textContent = "Aktivní podklad: Podrobný náčrt";
+    return;
+  }
+
+  img.style.display = "block";
+  img.onerror = () => {
+    img.style.display = "none";
+    status.textContent = "Obrázek se nepodařilo načíst – automaticky použit podrobný náčrt.";
+  };
+  img.onload = () => {
+    status.textContent = "Aktivní podklad: Reálný obrázek + značky";
+  };
+  img.setAttribute("href", state.bgUrl);
 }
 
-function getNoteKey() {
-  return `mvm_note_${state.mission}_${state.waveIdx}`;
-}
+function getCheckKey(item) { return `mvm_chk_${state.mission}_${state.waveIdx}_${item}`; }
+function getNoteKey() { return `mvm_note_${state.mission}_${state.waveIdx}`; }
 
 function toggleCheck(key) {
   const val = localStorage.getItem(key) === "1" ? "0" : "1";
@@ -713,101 +639,77 @@ function toggleCheck(key) {
 
 function resetWaveChecks() {
   const wave = DATA[state.mission].waves[state.waveIdx];
-  ["engy", "demo"].forEach(r => {
-    (wave.upgrades[r] || []).forEach(u => {
-      localStorage.removeItem(getCheckKey(`${r}_${u}`));
-    });
-  });
+  ["engy", "demo"].forEach(r => (wave.upgrades[r] || []).forEach(u => localStorage.removeItem(getCheckKey(`${r}_${u}`))));
   renderChecklist();
 }
 
 function renderWaveBar() {
   const bar = document.getElementById("wave-bar");
-  const waves = DATA[state.mission].waves;
-  bar.innerHTML = waves.map((w, i) => `
-    <button class="wave-btn ${i === state.waveIdx ? "active" : ""}" onclick="setWave(${i})">
-      V${w.num}
-    </button>
-  `).join("");
+  bar.innerHTML = DATA[state.mission].waves.map((w, i) =>
+    `<button class="wave-btn ${i === state.waveIdx ? "active" : ""}" onclick="setWave(${i})">V${w.num}</button>`
+  ).join("");
 }
 
 function renderMap() {
-  const routes = document.getElementById("robot-routes");
-  routes.style.display = document.getElementById("toggle-routes").checked ? "inline" : "none";
-
+  document.getElementById("robot-routes").style.display = document.getElementById("toggle-routes").checked ? "inline" : "none";
   const wave = DATA[state.mission].waves[state.waveIdx];
-  const visibleSpots = wave.spots.filter(s => state.role === "both" || s.role === state.role);
+  const spots = wave.spots.filter(s => state.role === "both" || s.role === state.role);
 
-  const markersG = document.getElementById("map-markers");
-  markersG.innerHTML = visibleSpots.map((s, idx) => {
-    const color = s.role === "engy" ? "#e6a94b" : "#d9822b";
-    const isSel = state.selectedSpot === idx;
+  document.getElementById("map-markers").innerHTML = spots.map((s, idx) => {
+    const color = s.role === "engy" ? "#f0b94b" : "#e2872b";
+    const sel = state.selectedSpot === idx;
     return `
       <g style="cursor:pointer" onclick="selectSpot(${idx})">
-        ${isSel ? `<circle cx="${s.x}" cy="${s.y}" r="22" fill="${color}" opacity="0.25" />` : ""}
-        <circle cx="${s.x}" cy="${s.y}" r="${isSel ? 13 : 10}" fill="${color}" stroke="#171412" stroke-width="2.5" />
-        <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#171412">
-          ${s.role === "engy" ? "E" : "D"}
-        </text>
+        ${sel ? `<circle cx="${s.x}" cy="${s.y}" r="24" fill="${color}" opacity="0.28" />` : ""}
+        <circle cx="${s.x}" cy="${s.y}" r="${sel ? 14 : 11}" fill="${color}" stroke="#171411" stroke-width="2.5" />
+        <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#171411">${s.role === "engy" ? "E" : "D"}</text>
+        <rect x="${s.x + 15}" y="${s.y - 12}" width="${Math.max(66, s.short.length * 7.4)}" height="22" rx="4" fill="#171411" stroke="${color}" stroke-width="1.2" opacity="0.94" />
+        <text x="${s.x + 21}" y="${s.y + 3}" font-size="11" font-weight="700" fill="#fff">${s.short}</text>
       </g>
     `;
   }).join("");
 
-  const list = document.getElementById("spot-list");
-  list.innerHTML = visibleSpots.length ? visibleSpots.map((s, idx) => `
-    <div class="spot-item ${state.selectedSpot === idx ? "selected" : ""}" onclick="selectSpot(${idx})"
+  document.getElementById("spot-cards").innerHTML = spots.map((s, idx) => `
+    <div class="spot-card ${state.selectedSpot === idx ? "selected" : ""}" onclick="selectSpot(${idx})"
          style="border-left-color:${s.role === "engy" ? "var(--engy)" : "var(--demo)"}">
-      <div class="spot-meta">${s.role === "engy" ? "Engineer" : "Demoman"}</div>
+      <div class="spot-meta">${s.role === "engy" ? "Engineer" : "Demoman"} • ${s.short}</div>
       <strong>${s.label}</strong>
       <div>${s.note}</div>
     </div>
-  `).join("") : `<div class="spot-item">Pro tuto kombinaci nejsou na vlně specifické body.</div>`;
+  `).join("");
 }
 
-function selectSpot(idx) {
-  state.selectedSpot = state.selectedSpot === idx ? null : idx;
-  renderMap();
-}
+function selectSpot(idx) { state.selectedSpot = state.selectedSpot === idx ? null : idx; renderMap(); }
 
 function renderWaveInfo() {
   const m = DATA[state.mission];
   const w = m.waves[state.waveIdx];
   document.getElementById("wave-heading").textContent = `Vlna ${w.num}: ${w.title}`;
   document.getElementById("wave-mission-label").textContent = m.name;
-
-  document.getElementById("wave-threats").innerHTML = w.threats.map(t =>
-    `<span class="badge ${t.type}">${t.text}</span>`
-  ).join("");
-
+  document.getElementById("wave-threats").innerHTML = w.threats.map(t => `<span class="badge ${t.type}">${t.text}</span>`).join("");
   document.getElementById("wave-tip").innerHTML = `<strong>Taktika:</strong> ${w.tip}`;
   document.getElementById("wave-details").textContent = w.details;
 }
 
 function renderChecklist() {
   const w = DATA[state.mission].waves[state.waveIdx];
-  const box = document.getElementById("upgrade-checklist");
   const roles = state.role === "both" ? ["engy", "demo"] : [state.role];
-
   const items = [];
-  roles.forEach(r => {
-    (w.upgrades[r] || []).forEach(u => {
-      const key = getCheckKey(`${r}_${u}`);
-      const done = localStorage.getItem(key) === "1";
-      items.push(`
-        <label class="check-item ${done ? "done" : ""}" onclick="event.preventDefault(); toggleCheck('${key.replace(/'/g, "\\'")}')">
-          <input type="checkbox" ${done ? "checked" : ""} />
-          <span><strong>[${r === "engy" ? "E" : "D"}]</strong> ${u}</span>
-        </label>
-      `);
-    });
-  });
-
-  box.innerHTML = items.join("");
+  roles.forEach(r => (w.upgrades[r] || []).forEach(u => {
+    const key = getCheckKey(`${r}_${u}`);
+    const done = localStorage.getItem(key) === "1";
+    items.push(`
+      <label class="check-item ${done ? "done" : ""}" onclick="event.preventDefault(); toggleCheck('${key.replace(/'/g, "\\'")}')">
+        <input type="checkbox" ${done ? "checked" : ""} />
+        <span><strong>[${r === "engy" ? "E" : "D"}]</strong> ${u}</span>
+      </label>
+    `);
+  }));
+  document.getElementById("upgrade-checklist").innerHTML = items.join("");
 }
 
 function renderNote() {
-  const ta = document.getElementById("wave-note");
-  ta.value = localStorage.getItem(getNoteKey()) || "";
+  document.getElementById("wave-note").value = localStorage.getItem(getNoteKey()) || "";
   document.getElementById("save-status").textContent = "";
 }
 
@@ -819,14 +721,15 @@ function renderButtons() {
   document.getElementById("role-both").classList.toggle("role-active", state.role === "both");
 }
 
-function render() {
-  renderButtons();
-  renderWaveBar();
-  renderMap();
-  renderWaveInfo();
-  renderChecklist();
-  renderNote();
+function openModal() {
+  const svg = document.getElementById("rottenburg-map");
+  document.getElementById("modal-title").textContent = `${DATA[state.mission].name} – Vlna ${state.waveIdx + 1}`;
+  document.getElementById("modal-map-slot").innerHTML = svg.outerHTML;
+  document.getElementById("map-modal").classList.add("open");
 }
+function closeModal() { document.getElementById("map-modal").classList.remove("open"); }
+
+function render() { renderButtons(); renderBg(); renderWaveBar(); renderMap(); renderWaveInfo(); renderChecklist(); renderNote(); }
 
 document.getElementById("wave-note").addEventListener("input", (e) => {
   localStorage.setItem(getNoteKey(), e.target.value);
@@ -837,7 +740,8 @@ document.getElementById("wave-note").addEventListener("input", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (document.activeElement.tagName === "TEXTAREA") return;
+  if (document.activeElement.tagName === "TEXTAREA" || document.activeElement.tagName === "INPUT") return;
+  if (e.key === "Escape") closeModal();
   if (e.key === "ArrowRight") setWave(state.waveIdx + 1);
   if (e.key === "ArrowLeft") setWave(state.waveIdx - 1);
   if (e.key === "1") setRole("engy");
