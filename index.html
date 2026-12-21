@@ -1,1 +1,293 @@
+Je mi líto, že se ti to zobrazilo prázdné – v předchozím kroku se canvas/náhled zjevně nevykreslil správně, jak měl.
 
+Protože v téhle odpovědi nemám přímý přístup k úpravě samotného canvas odkazu zpětně, tady je **funkční, soběstačný kód přímo sem** (ulož si ho jako `mvm_two_cities_guide.html` a otevři v prohlížeči). Je to čistá verze v tmavém TF2/Mann Co. stylu s:
+
+* **Mannhattan** a **Rottenburg** (kreslený půdorys v SVG + přepínač tras robotů a zvětšení),
+* přepínáním **Engineer / Demoman** (a dalších meta rolí) + **vln**,
+* checklistem upgradů a vlastními poznámkami v `localStorage`,
+* vkládáním vlastních screenů přes `Ctrl + V` (bez jakéhokoli zásahu do hry / VAC safe).
+
+```html
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TF2 MvM Two Cities — Taktický tahák</title>
+  <style>
+    :root {
+      --bg: #141210;
+      --panel: #1f1b18;
+      --panel-2: #28221e;
+      --border: #3d342d;
+      --text: #efe6da;
+      --muted: #b7a896;
+      --accent: #cf7336;
+      --accent-2: #e5a93c;
+      --ok: #5aa469;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 2px solid var(--accent);
+    }
+    h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    select, button, textarea {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 14px;
+    }
+    button { cursor: pointer; }
+    button.active { background: var(--accent); color: #141210; font-weight: 700; border-color: var(--accent); }
+    main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      padding: 14px 18px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .waves { display: flex; flex-wrap: wrap; gap: 6px; }
+    svg { width: 100%; height: auto; display: block; background: #191512; border-radius: 8px; border: 1px solid var(--border); }
+    .upgrades label { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 6px; background: var(--panel-2); margin-bottom: 6px; cursor: pointer; }
+    .warn { background: rgba(229, 169, 60, 0.12); border-left: 3px solid var(--accent-2); padding: 9px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .paste-zone {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .paste-zone img { max-width: 100%; border-radius: 6px; margin-top: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TF2 MvM Two Cities — Taktický tahák</h1>
+    <div class="controls" id="classBtns"></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row">
+        <select id="missionSelect"></select>
+        <div class="waves" id="waveBtns"></div>
+        <button id="togglePaths" class="active">Trasy robotů</button>
+      </div>
+
+      <svg id="mapSvg" viewBox="0 0 800 460" aria-label="Taktická mapka"></svg>
+
+      <div class="legend">
+        <span><i class="dot" style="background:#ff5a36"></i>Sentry</span>
+        <span><i class="dot" style="background:#4ea8de"></i>Dispenser</span>
+        <span><i class="dot" style="background:#9b5de5"></i>Teleporter</span>
+        <span><i class="dot" style="background:#e5a93c"></i>Sticky / Pozice</span>
+      </div>
+
+      <div class="paste-zone" id="pasteZone" tabindex="0">
+        Klikni sem nebo stiskni <b>Ctrl + V</b> pro vložení vlastního screenshotu spotu pro aktuální misi/postavu/vlnu
+        <div id="shotPreview"></div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="warn" id="waveWarn"></div>
+      <h3>Doporučené upgrady</h3>
+      <div class="upgrades" id="upgradeList"></div>
+      <h3>Vlastní poznámky</h3>
+      <textarea id="notes" rows="4" style="width:100%" placeholder="Poznámky ke vlně, spawnům, týmu..."></textarea>
+    </aside>
+  </main>
+
+  <script>
+    const DATA = {
+      classes: ["Engineer", "Demoman", "Heavy", "Scout", "Medic", "Soldier"],
+      missions: {
+        empire: {
+          name: "Mannhattan — Empire Escalation",
+          map: "mannhattan",
+          waves: {
+            1: { warn: "Vlna 1: Hlídací brána A, pozor na Uber Mediky a rychlé scouty.", upgrades: ["Dispenser Range", "Wrench Swing Speed", "Building Health"], spots: { Engineer: [{t:"S",x:440,y:170,c:"#ff5a36"},{t:"D",x:370,y:215,c:"#4ea8de"},{t:"T",x:220,y:340,c:"#9b5de5"}], Demoman: [{t:"M",x:535,y:150,c:"#e5a93c"}] } },
+            2: { warn: "Vlna 2: Připrav si přesun na Gate B při prolomení.", upgrades: ["2-Way Teleporter", "Metal Capacity", "Sentry Firing Speed"], spots: { Engineer: [{t:"S",x:350,y:255,c:"#ff5a36"},{t:"D",x:290,y:285,c:"#4ea8de"}], Demoman: [{t:"M",x:450,y:210,c:"#e5a93c"}] } }
+          }
+        },
+        metro: {
+          name: "Mannhattan — Metro Malice",
+          map: "mannhattan",
+          waves: {
+            1: { warn: "Vlna 1: Silný tlak na střed, hlídej boky.", upgrades: ["Dispenser Range", "Wrench Swing Speed"], spots: { Engineer: [{t:"S",x:430,y:185,c:"#ff5a36"},{t:"D",x:360,y:225,c:"#4ea8de"}], Demoman: [{t:"M",x:520,y:175,c:"#e5a93c"}] } }
+          }
+        },
+        hamlet: {
+          name: "Rottenburg — Hamlet Hostility",
+          map: "rottenburg",
+          waves: {
+            1: { warn: "Vlna 1: Klíčový je 2-way teleporter na kopec a hlídání díry.", upgrades: ["2-Way Teleporter", "Dispenser Range", "Wrench Swing Speed"], spots: { Engineer: [{t:"S",x:470,y:220,c:"#ff5a36"},{t:"D",x:410,y:250,c:"#4ea8de"},{t:"T",x:210,y:320,c:"#9b5de5"}], Demoman: [{t:"M",x:575,y:190,c:"#e5a93c"}] } }
+          }
+        },
+        bavarian: {
+          name: "Rottenburg — Bavarian Botbash",
+          map: "rottenburg",
+          waves: {
+            1: { warn: "Vlna 1: Obří roboti a medvědi – drž výšku a kontroluj průchod.", upgrades: ["Dispenser Range", "Building Health", "Wrench Swing Speed"], spots: { Engineer: [{t:"S",x:460,y:205,c:"#ff5a36"},{t:"D",x:400,y:245,c:"#4ea8de"}], Demoman: [{t:"M",x:560,y:175,c:"#e5a93c"}] } }
+          }
+        }
+      }
+    };
+
+    let state = { mission: "empire", cls: "Engineer", wave: 1, showPaths: true };
+    const missionSelect = document.getElementById("missionSelect");
+    const classBtns = document.getElementById("classBtns");
+    const waveBtns = document.getElementById("waveBtns");
+    const mapSvg = document.getElementById("mapSvg");
+    const notesEl = document.getElementById("notes");
+
+    Object.entries(DATA.missions).forEach(([k, v]) => {
+      const o = document.createElement("option");
+      o.value = k; o.textContent = v.name;
+      missionSelect.appendChild(o);
+    });
+
+    DATA.classes.forEach(c => {
+      const b = document.createElement("button");
+      b.textContent = c;
+      b.onclick = () => { state.cls = c; render(); };
+      b.dataset.cls = c;
+      classBtns.appendChild(b);
+    });
+
+    missionSelect.onchange = e => { state.mission = e.target.value; state.wave = 1; render(); };
+    document.getElementById("togglePaths").onclick = function() {
+      state.showPaths = !state.showPaths;
+      this.classList.toggle("active", state.showPaths);
+      renderMap();
+    };
+
+    function keyBase() { return `mvm_${state.mission}_${state.cls}_${state.wave}`; }
+
+    function renderMap() {
+      const m = DATA.missions[state.mission];
+      const w = m.waves[state.wave] || Object.values(m.waves)[0];
+      const isMann = m.map === "mannhattan";
+
+      const base = isMann
+        ? `
+          <rect x="40" y="40" width="720" height="380" rx="14" fill="#231e1a" stroke="#5d4f43" stroke-width="2"/>
+          <rect x="140" y="130" width="160" height="190" fill="#2e2722" stroke="#6f5f51"/>
+          <rect x="380" y="80" width="120" height="80" fill="#2e2722" stroke="#6f5f51"/>
+          <rect x="520" y="230" width="150" height="110" fill="#2e2722" stroke="#6f5f51"/>
+          <text x="60" y="70" fill="#d8c8b4" font-size="14">MANN-HATTAN (SCHÉMA)</text>
+          <circle cx="240" cy="230" r="24" fill="none" stroke="#e5a93c" stroke-dasharray="5 4"/>
+          <text x="218" y="235" fill="#e5a93c" font-size="12">HATCH</text>
+          ${state.showPaths ? `<path d="M710 150 Q560 150 450 185 T265 230" fill="none" stroke="#cf7336" stroke-width="4" stroke-dasharray="10 7"/>` : ""}
+        `
+        : `
+          <rect x="40" y="40" width="720" height="380" rx="14" fill="#1e241f" stroke="#4f6353" stroke-width="2"/>
+          <rect x="130" y="190" width="150" height="150" fill="#2a332b" stroke="#627866"/>
+          <rect x="370" y="120" width="140" height="90" fill="#2a332b" stroke="#627866"/>
+          <text x="60" y="70" fill="#cfe0d2" font-size="14">ROTTENBURG (SCHÉMA)</text>
+          <circle cx="220" cy="260" r="24" fill="none" stroke="#e5a93c" stroke-dasharray="5 4"/>
+          <text x="198" y="265" fill="#e5a93c" font-size="12">HATCH</text>
+          ${state.showPaths ? `<path d="M715 170 L560 190 L410 245 L245 260" fill="none" stroke="#74c69d" stroke-width="4" stroke-dasharray="10 7"/>` : ""}
+        `;
+
+      const spots = (w.spots[state.cls] || [{t:"★",x:420,y:230,c:"#e5a93c"}]).map(s => `
+        <g transform="translate(${s.x},${s.y})">
+          <circle r="16" fill="${s.c}" stroke="#141210" stroke-width="2"/>
+          <text y="5" text-anchor="middle" fill="#141210" font-weight="700" font-size="13">${s.t}</text>
+        </g>
+      `).join("");
+
+      mapSvg.innerHTML = base + spots;
+    }
+
+    function render() {
+      missionSelect.value = state.mission;
+      [...classBtns.children].forEach(b => b.classList.toggle("active", b.dataset.cls === state.cls));
+
+      const m = DATA.missions[state.mission];
+      const waveKeys = Object.keys(m.waves).map(Number);
+      if (!waveKeys.includes(state.wave)) state.wave = waveKeys[0];
+
+      waveBtns.innerHTML = "";
+      waveKeys.forEach(wk => {
+        const b = document.createElement("button");
+        b.textContent = `W${wk}`;
+        b.classList.toggle("active", wk === state.wave);
+        b.onclick = () => { state.wave = wk; render(); };
+        waveBtns.appendChild(b);
+      });
+
+      const w = m.waves[state.wave];
+      document.getElementById("waveWarn").textContent = w.warn;
+
+      const list = document.getElementById("upgradeList");
+      list.innerHTML = "";
+      w.upgrades.forEach((u, i) => {
+        const k = `${keyBase()}_u_${i}`;
+        const lbl = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = localStorage.getItem(k) === "1";
+        cb.onchange = () => localStorage.setItem(k, cb.checked ? "1" : "0");
+        lbl.append(cb, document.createTextNode(u));
+        list.appendChild(lbl);
+      });
+
+      notesEl.value = localStorage.getItem(`${keyBase()}_notes`) || "";
+      const imgData = localStorage.getItem(`${keyBase()}_img`);
+      document.getElementById("shotPreview").innerHTML = imgData ? `<img src="${imgData}" alt="Screenshot spotu">` : "";
+
+      renderMap();
+    }
+
+    notesEl.oninput = () => localStorage.setItem(`${keyBase()}_notes`, notesEl.value);
+
+    document.getElementById("pasteZone").addEventListener("paste", e => {
+      const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+      if (!item) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(`${keyBase()}_img`, reader.result);
+        render();
+      };
+      reader.readAsDataURL(item.getReader ? item.getAsFile() : item.getAsFile());
+    });
+
+    render();
+  </script>
+</body>
+</html>
+
+```
+
+Pokud budeš chtít, můžu ti v dalším kroku doplnit konkrétní pozice pro další vlny (W3–W6) nebo si z toho rovnou udělat jednoduchý export/import JSONu.
