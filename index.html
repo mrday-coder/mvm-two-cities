@@ -292,7 +292,7 @@
         </label>
         <label style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:5px;">
           Podklad
-          <input type="range" id="bg-opacity" min="0.2" max="1" step="0.05" value="0.78" oninput="updateOpacity(this.value)" />
+          <input type="range" id="bg-opacity" min="0.2" max="1" step="0.05" value="0.92" oninput="updateOpacity(this.value)" />
         </label>
       </div>
     </div>
@@ -376,8 +376,9 @@ const MAPS = {
   rottenburg: {
     name: "Rottenburg",
     file: "./Rottenburg_overview.png",
-    mainRoute: "M 165 130 L 315 110 L 470 120 L 475 245 L 645 275 L 785 410",
-    tankRoute: "M 180 165 L 300 285 L 470 335 L 665 340 L 765 435",
+    // Trasy vedené po ose vertikálního přehledu (horní spawn -> střed/most -> spodní poklop)
+    mainRoute: "M 455 55 L 435 155 L 475 245 L 515 335 L 525 445",
+    tankRoute: "M 445 140 L 405 255 L 435 365 L 510 465",
     missions: [
       {
         id: "hamlet",
@@ -386,12 +387,12 @@ const MAPS = {
           {
             num: 1, title: "Rychlý start u tunelu",
             threats: [{ text: "Scout + Soldier", type: "ok" }, { text: "Uber Medici", type: "uber" }, { text: "Flanky", type: "danger" }],
-            tip: "Drž horní linii u tunelu. Demo pokládá pasti na první mediky ještě před zatáčkou, Engy schová Dispenser za roh.",
-            details: "Hlídáš hlavně proběhnutí Scoutů spodem a včasný pop mediků.",
+            tip: "Drž horní/střední osu. Demo pokládá pasti na první mediky před zatáčkou, Engy schová Dispenser za kryt.",
+            details: "Hlídáš proběhnutí Scoutů a včasný pop mediků.",
             spots: [
-              { role: "engy", short: "S1 Tunel", label: "Sentry – výhled z tunelu", x: 430, y: 122, note: "Kryje východ z tunelu; Wrangler na dálku." },
-              { role: "engy", short: "D1 Kryt", label: "Dispenser – za rohem útesu", x: 515, y: 162, note: "Mimo přímý splash z čela vlny." },
-              { role: "demo", short: "T1 Medik", label: "Sticky past – zatáčka u spawnu", x: 285, y: 112, note: "Na mediky hned po nástupu." }
+              { role: "engy", short: "S1 Front", label: "Sentry – výhled z horní linie", x: 465, y: 175, note: "Kryje sestup; Wrangler na dálku." },
+              { role: "engy", short: "D1 Kryt", label: "Dispenser – krytý bok", x: 525, y: 215, note: "Mimo přímý splash." },
+              { role: "demo", short: "T1 Medik", label: "Sticky past – horní sestup", x: 435, y: 125, note: "Na mediky hned po nástupu." }
             ],
             upgrades: { engy: ["Dispenser Range +1/+2", "Wrench Speed +1", "Building Health +1"], demo: ["Reload Speed +1", "Damage +1/+2"] }
           },
@@ -399,11 +400,11 @@ const MAPS = {
             num: 2, title: "První Gianti & Busters",
             threats: [{ text: "Giant roboti", type: "danger" }, { text: "Sentry Buster", type: "danger" }, { text: "Uber Medici", type: "uber" }],
             tip: "Při Busterovi zvedej Sentry včas a neber ho do Dispenseru ani k týmu.",
-            details: "Demo řeší mediky dřív, než popnou; při prolomení se stahuje k mostu.",
+            details: "Demo řeší mediky dřív, než popnou.",
             spots: [
-              { role: "engy", short: "S1 Front", label: "Sentry – front u tunelu", x: 440, y: 118, note: "Připravený Rescue Ranger pickup." },
-              { role: "engy", short: "T Stodola", label: "Teleporter exit – stodola", x: 745, y: 205, note: "Bezpečný návrat mimo hlavní palbu." },
-              { role: "demo", short: "T2 Most", label: "Past – vstup na most", x: 475, y: 245, note: "Záložní brzda pro Gianty." }
+              { role: "engy", short: "S1 Front", label: "Sentry – střední linie", x: 470, y: 195, note: "Připravený Rescue Ranger pickup." },
+              { role: "engy", short: "T Stodola", label: "Teleporter exit – boční kryt", x: 545, y: 285, note: "Bezpečný návrat." },
+              { role: "demo", short: "T2 Střed", label: "Past – střední zóna", x: 460, y: 265, note: "Záložní brzda pro Gianty." }
             ],
             upgrades: { engy: ["Wrench Speed +2", "Blast Resistance"], demo: ["Damage +2", "Reload Speed +2"] }
           },
@@ -411,11 +412,11 @@ const MAPS = {
             num: 3, title: "Tank + podpora",
             threats: [{ text: "TANK", type: "tank" }, { text: "Giant podpora", type: "danger" }, { text: "Rotace", type: "uber" }],
             tip: "Nenech celý tým honit jen tank – bomba nesmí projít středem bez dozoru.",
-            details: "Sentry nech spíš na mostě/nádvoří než uprostřed tanku.",
+            details: "Sentry nech spíš na středu/nádvoří než uprostřed tanku.",
             spots: [
-              { role: "engy", short: "S2 Most", label: "Sentry – most / nádvoří", x: 615, y: 280, note: "Kontroluje střed i ústup." },
-              { role: "demo", short: "T1 Střed", label: "Past – pěchota na mostě", x: 435, y: 295, note: "Čistí mediky a doprovod." },
-              { role: "demo", short: "T2 Tank", label: "Past – trasa tanku", x: 585, y: 338, note: "Volitelně s Crit Canteen." }
+              { role: "engy", short: "S2 Střed", label: "Sentry – střed / nádvoří", x: 495, y: 275, note: "Kontroluje střed i ústup." },
+              { role: "demo", short: "T1 Střed", label: "Past – pěchota", x: 455, y: 255, note: "Čistí mediky a doprovod." },
+              { role: "demo", short: "T2 Tank", label: "Past – trasa tanku", x: 445, y: 365, note: "Volitelně s Crit Canteen." }
             ],
             upgrades: { engy: ["Blast / Crit Res", "Building Health max"], demo: ["Damage +3", "Crit Canteen"] }
           },
@@ -423,21 +424,21 @@ const MAPS = {
             num: 4, title: "Crit mid-game",
             threats: [{ text: "Crit roboti", type: "danger" }, { text: "Uber Medici", type: "uber" }, { text: "Buster", type: "danger" }],
             tip: "Crit Resistance je klíčová – bez ní tě smete první zatoulaná raketa.",
-            details: "Hraj kompaktně kolem krytí u mlýna.",
+            details: "Hraj kompaktně kolem krytí.",
             spots: [
-              { role: "engy", short: "S1 Mlýn", label: "Sentry – krytý úhel u mlýna", x: 515, y: 262, note: "Menší expozice vůči critům." },
-              { role: "demo", short: "T1 Sestup", label: "Past – sestup z útesu", x: 420, y: 168, note: "Rychlý pop prvních mediků." }
+              { role: "engy", short: "S1 Kryt", label: "Sentry – krytý úhel", x: 495, y: 295, note: "Menší expozice vůči critům." },
+              { role: "demo", short: "T1 Sestup", label: "Past – sestup", x: 445, y: 185, note: "Rychlý pop prvních mediků." }
             ],
             upgrades: { engy: ["Crit Resistance +2/+3", "Wrench Speed max"], demo: ["Crit Resistance +2", "Health on Kill"] }
           },
           {
             num: 5, title: "Tlak na nádvoří",
             threats: [{ text: "Giant Heavy", type: "danger" }, { text: "TANK", type: "tank" }, { text: "Buster", type: "danger" }],
-            tip: "Střídej Rescue Ranger a Wrangler; při přesunu tanku drž stodolu.",
+            tip: "Střídej Rescue Ranger a Wrangler; při přesunu tanku drž spodní část.",
             details: "Udržuj čistou ústupovou cestu na poklop.",
             spots: [
-              { role: "engy", short: "S2 Stodola", label: "Sentry – nádvoří / stodola", x: 715, y: 278, note: "Dobrý výhled až k poklopu." },
-              { role: "demo", short: "T1 Vstup", label: "Past – vstup do stodoly", x: 645, y: 342, note: "Zastaví bombu i doprovod." }
+              { role: "engy", short: "S2 Spodek", label: "Sentry – spodní nádvoří", x: 515, y: 360, note: "Dobrý výhled k poklopu." },
+              { role: "demo", short: "T1 Vstup", label: "Past – před poklopem", x: 485, y: 410, note: "Zastaví bombu i doprovod." }
             ],
             upgrades: { engy: ["Max Resistance", "Building Canteen"], demo: ["Max Damage + Firing", "Crit Canteen"] }
           },
@@ -447,8 +448,8 @@ const MAPS = {
             tip: "Šetři canteeny na poslední tlačenici u poklopu a hlídej reset bomby.",
             details: "Hlavní pravidlo: neumřít oba (Engy + Demo) ve stejnou vteřinu.",
             spots: [
-              { role: "engy", short: "S3 Poklop", label: "Sentry – obrana poklopu", x: 785, y: 378, note: "Poslední tvrdá linie." },
-              { role: "demo", short: "T3 Cíl", label: "Past – před poklopem", x: 735, y: 405, note: "Na finální shluk mediků." }
+              { role: "engy", short: "S3 Poklop", label: "Sentry – obrana poklopu", x: 525, y: 445, note: "Poslední tvrdá linie." },
+              { role: "demo", short: "T3 Cíl", label: "Past – cílová zóna", x: 505, y: 475, note: "Na finální shluk mediků." }
             ],
             upgrades: { engy: ["Plné rezistence", "Uber / Upgrade Canteen"], demo: ["Max vše", "Plné Crit Canteeny"] }
           }
@@ -461,66 +462,66 @@ const MAPS = {
           {
             num: 1, title: "Rychlý nástup",
             threats: [{ text: "Uber Medici", type: "uber" }, { text: "Rychlé vlny", type: "danger" }],
-            tip: "Rychlý setup u tunelu; pasti na mediky pokládej hned po odpočtu.",
+            tip: "Rychlý setup; pasti na mediky pokládej hned po odpočtu.",
             details: "Nespamovat stickies příliš brzy před vstupem medika.",
             spots: [
-              { role: "engy", short: "S1 Tunel", label: "Sentry – útes / tunel", x: 435, y: 120, note: "Rychlý level 3." },
-              { role: "demo", short: "T1 Zatáčka", label: "Past – nástup mediků", x: 295, y: 112, note: "Hlavní cíl medik." }
+              { role: "engy", short: "S1 Front", label: "Sentry – horní osa", x: 465, y: 175, note: "Rychlý level 3." },
+              { role: "demo", short: "T1 Nástup", label: "Past – nástup mediků", x: 435, y: 125, note: "Hlavní cíl medik." }
             ],
             upgrades: { engy: ["Dispenser Range +1/+2", "Wrench Speed +1"], demo: ["Damage +1/+2", "Reload Speed +1"] }
           },
           {
             num: 2, title: "Tlak na střed",
             threats: [{ text: "Gianti", type: "danger" }, { text: "Sentry Buster", type: "danger" }],
-            tip: "Po Busterovi okamžitě zpět na úhel mostu, ať nepřátelé nevybojují střed.",
+            tip: "Po Busterovi okamžitě zpět na střed.",
             details: "Dispenser drž o krok vzadu.",
             spots: [
-              { role: "engy", short: "S1 Most", label: "Sentry – úhel k mostu", x: 470, y: 222, note: "Kontrola přechodu." },
-              { role: "demo", short: "T1 Most", label: "Past – střed mostu", x: 470, y: 268, note: "Splash do úzkého prostoru." }
+              { role: "engy", short: "S1 Střed", label: "Sentry – střední úhel", x: 485, y: 265, note: "Kontrola přechodu." },
+              { role: "demo", short: "T1 Střed", label: "Past – střed", x: 460, y: 295, note: "Splash do úzkého prostoru." }
             ],
             upgrades: { engy: ["Building Health +1", "Blast Res"], demo: ["Reload Speed +2", "Damage +2"] }
           },
           {
             num: 3, title: "Tank + podpora",
             threats: [{ text: "TANK", type: "tank" }, { text: "Uber Medici", type: "uber" }],
-            tip: "Rozdělte pozornost – Crit Canteen na tank jen pokud nehrozí medik na mostě.",
-            details: "Tank jde spodní linií kolem nádvoří.",
+            tip: "Rozdělte pozornost – Crit Canteen na tank jen pokud nehrozí medik.",
+            details: "Tank jde spodní linií.",
             spots: [
-              { role: "engy", short: "S2 Nádvoří", label: "Sentry – nádvoří", x: 675, y: 295, note: "Krytí středu i zad." },
-              { role: "demo", short: "T2 Tank", label: "Past – spodní trasa", x: 540, y: 342, note: "DPS na tank / doprovod." }
+              { role: "engy", short: "S2 Nádvoří", label: "Sentry – nádvoří", x: 515, y: 345, note: "Krytí středu i zad." },
+              { role: "demo", short: "T2 Tank", label: "Past – spodní trasa", x: 445, y: 385, note: "DPS na tank / doprovod." }
             ],
             upgrades: { engy: ["Wrench Speed +2", "Metal Capacity"], demo: ["Damage +3", "Crit Canteen"] }
           },
           {
             num: 4, title: "Crit & Deflector tlak",
             threats: [{ text: "Crit spam", type: "danger" }, { text: "Giant Heavy", type: "danger" }, { text: "Buster", type: "danger" }],
-            tip: "Wrangler + Crit Resistance jsou nutnost; nestůj v přímé linii s týmem.",
+            tip: "Wrangler + Crit Resistance jsou nutnost.",
             details: "Opravuj na dálku přes Rescue Ranger.",
             spots: [
-              { role: "engy", short: "S1 Stodola", label: "Sentry – kryt u stodoly", x: 685, y: 235, note: "Bezpečný úhel mimo palbu." },
-              { role: "demo", short: "T1 Sestup", label: "Past – vstup na nádvoří", x: 600, y: 275, note: "Odstranění mediků." }
+              { role: "engy", short: "S1 Kryt", label: "Sentry – krytý bok", x: 530, y: 315, note: "Bezpečný úhel." },
+              { role: "demo", short: "T1 Sestup", label: "Past – sestup", x: 455, y: 235, note: "Odstranění mediků." }
             ],
             upgrades: { engy: ["Crit Resistance max", "Blast Res +2"], demo: ["Crit Resistance +2", "Firing Speed +2"] }
           },
           {
             num: 5, title: "Dvojitý tlak",
             threats: [{ text: "TANK", type: "tank" }, { text: "Giant komba", type: "danger" }, { text: "Uber Medici", type: "uber" }],
-            tip: "Radši kontrolovaný ústup ke stodole než wipe celého týmu na mostě.",
+            tip: "Radši kontrolovaný ústup k poklopu než wipe.",
             details: "Teleporter drž v bezpečí.",
             spots: [
-              { role: "engy", short: "S2 Poklop+", label: "Sentry – stodola -> poklop", x: 765, y: 325, note: "Hladký přechod k cíli." },
-              { role: "demo", short: "T2 Vstup", label: "Past – vstup k poklopu", x: 735, y: 382, note: "Záchranná brzda." }
+              { role: "engy", short: "S2 Poklop+", label: "Sentry – spodní linie", x: 525, y: 405, note: "Hladký přechod k cíli." },
+              { role: "demo", short: "T2 Vstup", label: "Past – před poklopem", x: 495, y: 440, note: "Záchranná brzda." }
             ],
             upgrades: { engy: ["Plné rezistence", "Upgrade Canteen"], demo: ["Max Damage / Reload", "Crit Canteen"] }
           },
           {
             num: 6, title: "Finále Botbash",
             threats: [{ text: "FINÁLE", type: "danger" }, { text: "TANKY", type: "tank" }, { text: "Buster", type: "danger" }],
-            tip: "Všechny peníze do rezistencí a canteenů; priorita bomb carrier.",
+            tip: "Všechny peníze do rezistencí a canteenů.",
             details: "Hlídat Bustery při závěrečném pushi.",
             spots: [
-              { role: "engy", short: "S3 Poklop", label: "Sentry – poklop", x: 785, y: 378, note: "Poslední obrana." },
-              { role: "demo", short: "T3 Cíl", label: "Past – cílová zóna", x: 745, y: 412, note: "Finální výbuch." }
+              { role: "engy", short: "S3 Poklop", label: "Sentry – poklop", x: 525, y: 445, note: "Poslední obrana." },
+              { role: "demo", short: "T3 Cíl", label: "Past – cílová zóna", x: 505, y: 475, note: "Finální výbuch." }
             ],
             upgrades: { engy: ["Max vše + Canteen"], demo: ["Max vše + Crit Canteeny"] }
           }
@@ -532,8 +533,8 @@ const MAPS = {
   mannhattan: {
     name: "Mannhattan",
     file: "./Mannhattan_overview.png",
-    mainRoute: "M 180 120 L 340 160 L 490 250 L 660 320 L 790 420",
-    tankRoute: "M 180 150 L 360 320 L 580 390 L 770 430",
+    mainRoute: "M 480 80 L 480 200 L 480 340 L 480 470",
+    tankRoute: "M 440 160 L 430 320 L 475 460",
     missions: [
       {
         id: "metro",
@@ -542,11 +543,11 @@ const MAPS = {
           {
             num: 1, title: "Úvod v metru",
             threats: [{ text: "Uber Medici", type: "uber" }, { text: "Gatebots", type: "danger" }],
-            tip: "Hlídání brány (gate) má přednost před killem. Uprav si x/y podle přehledu Mannhattanu.",
+            tip: "Hlídání brány (gate) má přednost před killem. Zapni Kalibrace x/y a doklikej body.",
             details: "Kliknutím na Kalibrace x/y si snadno načteš přesné souřadnice bodů.",
             spots: [
-              { role: "engy", short: "S1 Brána", label: "Sentry – krytí brány", x: 480, y: 230, note: "Doladit x/y podle podkladu." },
-              { role: "demo", short: "T1 Nástup", label: "Past – hlavní průchod", x: 350, y: 180, note: "Na mediky a gateboty." }
+              { role: "engy", short: "S1 Brána", label: "Sentry – krytí brány", x: 495, y: 245, note: "Doladit x/y podle podkladu." },
+              { role: "demo", short: "T1 Nástup", label: "Past – hlavní průchod", x: 465, y: 175, note: "Na mediky a gateboty." }
             ],
             upgrades: { engy: ["Dispenser Range +1/+2", "Wrench Speed +1"], demo: ["Damage +1/+2", "Reload Speed +1"] }
           }
@@ -560,10 +561,10 @@ const MAPS = {
             num: 1, title: "Těžší nástup",
             threats: [{ text: "Gatebots", type: "danger" }, { text: "Buster", type: "danger" }],
             tip: "Rychlá rotace mezi bránou a zadní linií.",
-            details: "Připraveno k rozšíření na všechny vlny stejně jako Rottenburg.",
+            details: "Připraveno k rozšíření na všechny vlny.",
             spots: [
-              { role: "engy", short: "S1 Střed", label: "Sentry – střední linie", x: 520, y: 260, note: "Doladit x/y podle podkladu." },
-              { role: "demo", short: "T1 Past", label: "Past – vstup do zóny", x: 390, y: 210, note: "Na první vlnu." }
+              { role: "engy", short: "S1 Střed", label: "Sentry – střední linie", x: 505, y: 285, note: "Doladit x/y podle podkladu." },
+              { role: "demo", short: "T1 Past", label: "Past – vstup do zóny", x: 470, y: 210, note: "Na první vlnu." }
             ],
             upgrades: { engy: ["Wrench Speed +2", "Blast Resistance"], demo: ["Damage +2", "Reload Speed +2"] }
           }
@@ -579,7 +580,7 @@ let state = {
   role: localStorage.getItem("mvm_role") || "engy",
   waveIdx: parseInt(localStorage.getItem("mvm_wave_idx") || "0", 10),
   bgMode: localStorage.getItem("mvm_bg_mode") || "photo",
-  bgOpacity: parseFloat(localStorage.getItem("mvm_bg_opacity") || "0.78"),
+  bgOpacity: parseFloat(localStorage.getItem("mvm_bg_opacity") || "0.92"),
   bgUrl: localStorage.getItem("mvm_bg_url") || "",
   calib: false,
   selectedSpot: null,
@@ -641,13 +642,15 @@ function buildSvgInner() {
   const markers = spots.map((s, idx) => {
     const color = s.role === "engy" ? "#f0b94b" : "#e2872b";
     const sel = state.selectedSpot === idx;
+    const labelX = s.x > 620 ? s.x - 16 - Math.max(68, s.short.length * 7.4) : s.x + 15;
+    const textX = s.x > 620 ? labelX + 6 : s.x + 21;
     return `
       <g style="cursor:pointer" onclick="event.stopPropagation(); selectSpot(${idx})">
         ${sel ? `<circle cx="${s.x}" cy="${s.y}" r="24" fill="${color}" opacity="0.32" />` : ""}
         <circle cx="${s.x}" cy="${s.y}" r="${sel ? 14 : 11}" fill="${color}" stroke="#171411" stroke-width="2.5" />
         <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#171411">${s.role === "engy" ? "E" : "D"}</text>
-        <rect x="${s.x + 15}" y="${s.y - 12}" width="${Math.max(68, s.short.length * 7.4)}" height="22" rx="4" fill="#171411" stroke="${color}" stroke-width="1.2" opacity="0.95" />
-        <text x="${s.x + 21}" y="${s.y + 3}" font-size="11" font-weight="700" fill="#fff">${s.short}</text>
+        <rect x="${labelX}" y="${s.y - 12}" width="${Math.max(68, s.short.length * 7.4)}" height="22" rx="4" fill="#171411" stroke="${color}" stroke-width="1.2" opacity="0.95" />
+        <text x="${textX}" y="${s.y + 3}" font-size="11" font-weight="700" fill="#fff">${s.short}</text>
       </g>
     `;
   }).join("");
